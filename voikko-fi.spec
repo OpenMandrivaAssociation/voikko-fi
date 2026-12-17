@@ -19,6 +19,7 @@ Source:		http://www.puimula.org/htp/testing/%tarname-%version%prever.tar.gz
 %else
 Source:         http://downloads.sourceforge.net/voikko/%tarname-%version.tar.gz
 %endif
+Patch0:		voikko-fi-1.8-python3.patch
 BuildRequires:	make
 BuildRequires:	malaga >= 7.8
 BuildRequires:	python
@@ -37,7 +38,7 @@ to support the Voikko spellchecker/hyphenator and is not compatible with the
 Sukija text indexer.
 
 %prep
-%setup -q -n %{tarname}-%{version}
+%autosetup -p1 -n %{tarname}-%{version}
 
 %build
 %make voikko GENLEX_OPTS="--extra-usage=it" \

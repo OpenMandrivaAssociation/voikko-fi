@@ -1,0 +1,28 @@
+--- a/voikko/generate_lex.py	2026-12-17 23:09:31.969295825 +0100
++++ b/voikko/generate_lex.py	2026-12-17 23:09:31.985072333 +0100
+@@ -27,7 +27,6 @@
+ import voikkoutils
+ import xml.dom.minidom
+ import codecs
+-from string import rfind
+ 
+ flag_attributes = voikkoutils.readFlagAttributes(generate_lex_common.VOCABULARY_DATA + u"/flags.txt")
+ 
+@@ -122,7 +121,7 @@
+ 			errorstr = u"ERROR: Malaga class not found for (%s, %s)\n" \
+ 				% (wordform, voikko_infclass)
+ 			generate_lex_common.write_entry(main_vocabulary, {}, word, errorstr)
+-			sys.stderr.write(errorstr.encode(u"UTF-8"))
++			sys.stderr.write(errorstr)
+ 			sys.exit(1)
+ 		entry = u'[perusmuoto: "%s", alku: "%s", luokka: %s, jatko: <%s>, äs: %s%s%s%s];' \
+ 		          % (wordform, alku, malaga_word_class, jatko, malaga_vtype, malaga_flags,
+@@ -134,7 +133,7 @@
+ 	# then all multi part forms must end with a part contained in the single part set.
+ 	if singlePartForms:
+ 		for multiPartForm in multiPartForms:
+-			lastPart = multiPartForm[max(rfind(multiPartForm, u"="), rfind(multiPartForm, u"|"), rfind(multiPartForm, u"-")) + 1:]
++			lastPart = multiPartForm[max(multiPartForm.rfind(u"="), multiPartForm.rfind(u"|"), multiPartForm.rfind(u"-")) + 1:]
+ 			if lastPart not in singlePartForms:
+ 				sys.stderr.write(u"ERROR: suspicious alternative spelling: %s\n" % multiPartForm)
+ 				sys.exit(1)
