@@ -1,7 +1,7 @@
 
 %define tarname	suomi-malaga
 %define prever	0
-%define rel	5
+%define rel	6
 
 Summary:	Finnish support for Voikko spellchecker/hyphenator
 Name:		voikko-fi
@@ -21,7 +21,7 @@ Source:         http://downloads.sourceforge.net/voikko/%tarname-%version.tar.gz
 %endif
 BuildRequires:	make
 BuildRequires:	malaga >= 7.8
-BuildRequires:	python2
+BuildRequires:	python
 Requires:	locales-fi
 # aspell = 1, myspell = 2, lang-specific = 3
 Provides:	enchant-dictionary = 3
@@ -40,9 +40,6 @@ Sukija text indexer.
 %setup -q -n %{tarname}-%{version}
 
 %build
-# (tpg) build with py2
-sed -i -e "s#PYTHON=python#PYTHON=%{__python2}#g" Makefile
-
 %make voikko GENLEX_OPTS="--extra-usage=it" \
 	EXTRA_LEX="vocabulary/erikoisalat/linux-distributions.lex vocabulary/erikoisalat/atk-lyhenteet.lex"
 
